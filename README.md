@@ -2,10 +2,7 @@
 
 Windows 下在多个 ZCode 账号之间免登录切换的桌面工具:保存当前登录的账号到"槽位",之后双击即可秒切,无需重新走 OAuth 登录流程。
 
-提供两个入口:
-
-- **图形界面**(`zswitch-gui.cmd`):账号列表 / 版本徽标 / 一键切换 / 重命名 / 删除,双击即用
-- **命令行**(`zswitch.cmd`):适合脚本与远程场景
+纯图形界面:账号列表 / 版本徽标 / 一键切换 / 重命名 / 删除,双击即用,无控制台窗口。
 
 ## 功能
 
@@ -23,18 +20,14 @@ Windows 下在多个 ZCode 账号之间免登录切换的桌面工具:保存当�
 ## 环境要求
 
 - Windows 10/11
-- GUI 版:Windows 自带 PowerShell 5.1(WPF),无需安装任何依赖
-- 命令行版:[Node.js](https://nodejs.org)(任意较新版本)
+- Windows 自带 PowerShell 5.1(WPF),无需安装任何依赖
 
 ## 安装
 
 把整个文件夹放到任意位置(例如 `D:\zswitch`),无需安装:
 
 ```
-zswitch-gui.cmd   双击启动图形界面
-zswitch-gui.vbs   无控制台闪窗的静默启动(可选)
-zswitch.cmd       命令行入口
-zswitch.js        命令行实现
+zswitch-gui.cmd   双击启动图形界面(无控制台窗)
 zswitch-gui.ps1   图形界面实现
 ```
 
@@ -52,18 +45,6 @@ zswitch-gui.ps1   图形界面实现
 1. 完全退出 ZCode(含托盘;若任务管理器里仍有 `zcode-runtime-host`,结束它)
 2. 打开切换工具,选中账号,双击或点「切换」
 3. 看到「✓ 凭据已稳定」后启动 ZCode,即以新账号身份登录
-
-### 命令行
-
-```text
-zswitch list          列出所有账号(国内/国际版 + 身份短ID,* 为当前)
-zswitch save [名字]   保存/更新当前登录账号(不填名字自动编号)
-zswitch <名字>        切换到该账号(等价 zswitch use <名字>)
-zswitch info <名字>   查看账号详情
-zswitch rename 旧 新  重命名
-zswitch del <名字>    删除槽位(只删槽位内的已知文件)
-zswitch help          帮助
-```
 
 ## 工作原理
 

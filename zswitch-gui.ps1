@@ -715,7 +715,6 @@ $HelpBtn.Add_Click({
   顶部黄色 ⚠ 提示 = 当前标记与实际登录身份不符 (令牌轮换不算, 按用户ID判定)
   同时只能运行一个窗口; 再次启动会自动聚焦已开的窗口
 
-命令行版: 同目录下的 zswitch.cmd  (list / save / info 名字 / rename 旧 新 / del)
 '@, '帮助') | Out-Null
 })
 $RefreshBtn.Add_Click({ Refresh-List; Update-Status })
